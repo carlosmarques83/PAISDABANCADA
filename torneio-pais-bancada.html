@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Torneio de Futebol de 5 – Pais da Bancada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red:    #8C1C13;
+    --red2:   #B52A1E;
+    --gold:   #F0C030;
+    --gold2:  #D9A820;
+    --green:  #2E7D32;
+    --green2: #1B5E20;
+    --white:  #FAFAF8;
+    --dark:   #1A1A1A;
+    --gray:   #4A4A4A;
+    --light:  #F4F1EA;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ─────────────────────────────────────────── */
+  .hero {
+    min-height: 100svh;
+    background:
+      radial-gradient(ellipse at 50% 120%, rgba(46,125,50,0.35) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% -20%, rgba(240,192,48,0.2) 0%, transparent 55%),
+      linear-gradient(160deg, #0D0D0D 0%, #1C1008 50%, #0A1A0A 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem 1.5rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 60px,
+        rgba(255,255,255,0.018) 60px,
+        rgba(255,255,255,0.018) 61px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 60px,
+        rgba(255,255,255,0.018) 60px,
+        rgba(255,255,255,0.018) 61px
+      );
+    pointer-events: none;
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--green);
+    color: var(--white);
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.35rem 1rem;
+    border-radius: 2rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(255,255,255,0.15);
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+    animation: fadeDown 0.7s 0.1s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(3rem, 10vw, 6.5rem);
+    font-weight: 700;
+    line-height: 0.95;
+    text-transform: uppercase;
+    color: var(--white);
+    max-width: 820px;
+    animation: fadeDown 0.8s 0.15s ease both;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: rgba(255,255,255,0.65);
+    margin-top: 1.25rem;
+    max-width: 540px;
+    line-height: 1.6;
+    animation: fadeDown 0.8s 0.25s ease both;
+  }
+
+  .hero-divider {
+    width: 60px;
+    height: 3px;
+    background: var(--gold);
+    margin: 2rem auto;
+    border-radius: 2px;
+    animation: scaleIn 0.6s 0.35s ease both;
+  }
+
+  .date-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 2rem;
+    padding: 0.6rem 1.4rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 2.5rem;
+    animation: fadeDown 0.8s 0.3s ease both;
+  }
+
+  .date-chip svg { opacity: 0.7; }
+
+  .hero-cta {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 1rem 2.5rem;
+    border-radius: 0.25rem;
+    border: 2px solid var(--red2);
+    transition: background 0.2s, transform 0.15s;
+    animation: fadeUp 0.7s 0.45s ease both;
+  }
+
+  .hero-cta:hover {
+    background: var(--red2);
+    transform: translateY(-2px);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 1.75rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    color: rgba(255,255,255,0.3);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: fadeUp 1s 1s ease both;
+  }
+
+  .scroll-arrow {
+    width: 20px;
+    height: 20px;
+    border-right: 2px solid rgba(255,255,255,0.25);
+    border-bottom: 2px solid rgba(255,255,255,0.25);
+    transform: rotate(45deg);
+    animation: bounce 1.6s infinite;
+  }
+
+  /* ── SECTIONS ─────────────────────────────────────── */
+  section {
+    padding: 5rem 1.5rem;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-body {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.7);
+    max-width: 640px;
+  }
+
+  /* ── ABOUT ────────────────────────────────────────── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    margin-top: 1rem;
+  }
+
+  .about-visual {
+    background: linear-gradient(135deg, var(--green2), var(--green));
+    border-radius: 0.5rem;
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 22px,
+        rgba(255,255,255,0.06) 22px,
+        rgba(255,255,255,0.06) 23px
+      );
+  }
+
+  .field-lines {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* ── WHY CARDS ────────────────────────────────────── */
+  .why-section { background: #111; padding: 5rem 1.5rem; }
+  .why-inner { max-width: 960px; margin: 0 auto; }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 0.5rem;
+    padding: 1.75rem 1.5rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .card:hover {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(240,192,48,0.35);
+  }
+
+  .card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 0.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+  }
+
+  .card-icon.red  { background: rgba(140,28,19,0.3); }
+  .card-icon.gold { background: rgba(240,192,48,0.15); }
+  .card-icon.green{ background: rgba(46,125,50,0.25); }
+  .card-icon.blue { background: rgba(30,80,150,0.2); }
+
+  .card h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    color: var(--white);
+  }
+
+  .card p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.55);
+  }
+
+  /* ── FORMAT ───────────────────────────────────────── */
+  .format-section { border-top: 1px solid rgba(255,255,255,0.07); }
+
+  .format-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0;
+    margin-top: 2.5rem;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+
+  .format-item {
+    padding: 1.5rem;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .format-item:last-child { border-right: none; }
+
+  .format-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .format-value {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  /* ── CTA SECTION ──────────────────────────────────── */
+  .cta-section {
+    background: linear-gradient(135deg, var(--red) 0%, #5C0E08 100%);
+    padding: 5rem 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.02) 40px,
+      rgba(255,255,255,0.02) 41px
+    );
+  }
+
+  .cta-inner { position: relative; max-width: 600px; margin: 0 auto; }
+
+  .cta-section h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.05;
+    margin-bottom: 1rem;
+  }
+
+  .cta-section p {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: #1A0800;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 1rem 2.75rem;
+    border-radius: 0.25rem;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .cta-btn:hover {
+    background: var(--gold2);
+    transform: translateY(-2px);
+  }
+
+  .cta-note {
+    margin-top: 1.25rem;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* ── FOOTER ───────────────────────────────────────── */
+  footer {
+    background: #0A0A0A;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+
+  footer p {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.35);
+  }
+
+  footer strong {
+    color: rgba(255,255,255,0.6);
+    font-weight: 600;
+  }
+
+  /* ── ANIMATIONS ───────────────────────────────────── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scaleX(0); }
+    to   { opacity: 1; transform: scaleX(1); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: rotate(45deg) translateY(0); }
+    50%       { transform: rotate(45deg) translateY(5px); }
+  }
+
+  /* ── RESPONSIVE ───────────────────────────────────── */
+  @media (max-width: 640px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .about-visual { display: none; }
+    .format-grid { grid-template-columns: 1fr 1fr; }
+    .format-item:nth-child(2) { border-right: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="badge">Veteranos Esperança Atlético Clube</div>
+  <p class="hero-eyebrow">I Edição · 2025</p>
+  <h1>
+    Torneio<br>
+    <em>Pais da Bancada</em>
+  </h1>
+  <div class="hero-divider"></div>
+  <div class="date-chip">
+    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+    </svg>
+    Data a confirmar em breve
+  </div>
+  <a href="#inscricoes" class="hero-cta">Quero inscrever-me</a>
+  <div class="hero-scroll">
+    <span>Saber mais</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section>
+  <div class="about-grid">
+    <div>
+      <p class="section-label">O conceito</p>
+      <h2 class="section-title">De bancada<br>para o relvado</h2>
+      <p class="section-body">
+        Cada escalão de formação do clube forma uma equipa composta exclusivamente por pais,
+        mães e tutores dos jogadores. Estas equipas competem entre si num torneio amigável
+        de futebol de 5 — num ambiente de festa, fair-play e muito convívio.
+      </p>
+      <p class="section-body" style="margin-top:1rem;">
+        Os filhos passam a noite a contar: desta vez, é a vez de os pais correrem.
+      </p>
+    </div>
+    <div class="about-visual">
+      <svg class="field-lines" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="300" fill="none"/>
+        <!-- Center circle -->
+        <circle cx="200" cy="150" r="55" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+        <!-- Center line -->
+        <line x1="200" y1="20" x2="200" y2="280" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+        <!-- Outer border -->
+        <rect x="20" y="20" width="360" height="260" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" rx="4"/>
+        <!-- Goals left -->
+        <rect x="20" y="115" width="30" height="70" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+        <!-- Goals right -->
+        <rect x="350" y="115" width="30" height="70" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+        <!-- Center dot -->
+        <circle cx="200" cy="150" r="4" fill="rgba(255,255,255,0.3)"/>
+        <!-- Ball -->
+        <circle cx="200" cy="150" r="14" fill="white" opacity="0.9"/>
+        <line x1="194" y1="138" x2="200" y2="150" stroke="#222" stroke-width="1"/>
+        <line x1="206" y1="138" x2="200" y2="150" stroke="#222" stroke-width="1"/>
+        <line x1="187" y1="152" x2="200" y2="150" stroke="#222" stroke-width="1"/>
+        <line x1="213" y1="152" x2="200" y2="150" stroke="#222" stroke-width="1"/>
+        <line x1="194" y1="162" x2="200" y2="150" stroke="#222" stroke-width="1"/>
+        <line x1="206" y1="162" x2="200" y2="150" stroke="#222" stroke-width="1"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<div class="why-section">
+  <div class="why-inner">
+    <p class="section-label">Porquê participar</p>
+    <h2 class="section-title">Quatro boas razões</h2>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon gold">🤝</div>
+        <h3>Comunidade</h3>
+        <p>Conhece os outros pais, cria laços e fortalece o espírito de equipa fora de campo.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon green">⚽</div>
+        <h3>Aproximação</h3>
+        <p>Coloca-te no lugar do teu filho e cria uma empatia divertida com o que ele vive nos treinos.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon red">💪</div>
+        <h3>Vida saudável</h3>
+        <p>Um dia de desporto e movimento num ambiente descontraído, sem pressão competitiva.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon blue">📣</div>
+        <h3>Apoio ao clube</h3>
+        <p>As receitas do evento revertam directamente para o clube e para os nossos atletas.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FORMAT -->
+<section class="format-section">
+  <p class="section-label">Formato do torneio</p>
+  <h2 class="section-title">Como funciona</h2>
+  <p class="section-body">
+    Fase de grupos seguida de eliminatórias, para que todas as equipas joguem vários jogos.
+    Regras adaptadas ao fair-play e à segurança, com tempos de jogo mais curtos.
+    Uma comissão organizadora mista (clube + pais voluntários) trata de tudo o resto.
+  </p>
+  <div class="format-grid">
+    <div class="format-item">
+      <p class="format-label">Modalidade</p>
+      <p class="format-value">Futebol de 5</p>
+    </div>
+    <div class="format-item">
+      <p class="format-label">Equipas</p>
+      <p class="format-value">Uma por escalão</p>
+    </div>
+    <div class="format-item">
+      <p class="format-label">Formato</p>
+      <p class="format-value">Grupos + Eliminatórias</p>
+    </div>
+    <div class="format-item">
+      <p class="format-label">Duração</p>
+      <p class="format-value">1 dia completo</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / INSCRIÇÕES -->
+<div class="cta-section" id="inscricoes">
+  <div class="cta-inner">
+    <h2>Pronto para<br>entrar em campo?</h2>
+    <p>
+      Em breve abrimos as inscrições. Garante o teu lugar na primeira edição
+      do torneio e faz parte desta história.
+    </p>
+    <a href="https://forms.gle/LINK_INSCRICOES" class="cta-btn">Fazer inscrição</a>
+    <p class="cta-note">Mais informações sobre logística e regulamento brevemente.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>
+    <strong>Veteranos Esperança Atlético Clube</strong><br>
+    I Torneio de Futebol de 5 "Pais da Bancada" · Organização interna
+  </p>
+</footer>
+
+</body>
+</html>
